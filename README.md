@@ -460,3 +460,5 @@ Block times are directional: the jet stream helps eastbound flights, so Europe t
 ## Arrivals follow departure delay
 
 An inbound flight's lateness at Jakarta now comes from its departure delay at the outstation (the same daily draw the flight history uses), plus the day's weather on the flight time, minus the padding in its block. It is carried by `f.rd` and applied to the arrival slot together with any incident delay (the larger of the two counts). Flights are never moved earlier than their slot, and departures from Jakarta are unchanged.
+
+Inbound flights can also land early: by up to 15 minutes, or 25 on long-haul, when the day's weather and a punctual departure give them time in hand. A late departure makes up time first, and only the time left over shows as an early arrival.

@@ -3841,7 +3841,7 @@ function opsChain(legs,inj,arrx){
   legs.forEach((l,i)=>{l.dly=Math.max(0,cur.out[i]-base.out[i]);l.landDly=l.k==='d'?Math.max(0,cur.land[i]-base.land[i]):0});
   return legs}
 /* an incident delay (dly) or the routine lateness of an inbound flight (rd), whichever is larger */
-const ET=f=>Math.min(1435,f.t+Math.max(f.dly||0,f.rd||0));
+const ET=f=>Math.max(0,Math.min(1435,f.t+((f.dly||0)>0?Math.max(f.dly,f.rd||0):(f.rd||0))));
 function opsTailOnDay(flightId,day){let r=null;tPlan().F.forEach(fl=>fl.tails.forEach(t=>{if(r)return;const seq=t.hist&&t.hist.get(day);if(seq&&seq.some(v=>v.a&&v.a.id===flightId&&v.kind!=='pre'))r=t;
   if(!r&&t.hist)for(const [d,vs] of t.hist)if(vs.some(v=>v.kind==='multi'&&v.returnFlight.id===flightId&&Math.floor((d*1440+v.E)/1440)===day)){r=t;break}}));return r}
 function opsFindTail(reg){let r=null;tPlan().F.forEach(fl=>fl.tails.forEach(t=>{if(t.reg===reg)r=t}));return r}
@@ -4037,12 +4037,13 @@ function incidentsList(){
   const clk=incClock(),dec=new Map();(JN_OPS.list()||[]).forEach(o=>{if(o.resolves)dec.set(o.resolves,o)});
   return INC_ALL.concat(INC_IMP).map(e=>Object.assign({},e,{known:incKnown(e,clk),handled:dec.has(e.id),decision:dec.get(e.id)||null,deadline:e.kind==='weather'?null:(INC_DL.get(e.id)??null),isImpact:e.kind!=='weather'}))}
 /* how late an inbound flight reaches Jakarta: its departure delay at the outstation plus the day's weather on the flight time, less the padding in the block.
-   Never earlier than its slot. Departures from Jakarta are unchanged. */
+   It can also be early (a good tailwind, a direct routing): by up to 15 minutes, or 25 on long-haul. Departures from Jakarta are unchanged. */
 function routineLate(f,idx){try{
   if(!window.JN_PHYS||!f.city||f.cx)return 0;
   const dep=JN_PHYS.pd(f.id+'|'+idx+'|a','a'),block=tBlk(f.city,null),Ab=JN_PHYS.airborneMin(f.city,'in',f.ac),Ad=JN_PHYS.airborneMin(f.city,'in',f.ac,f.id,idx,f.t-block);
   const pad=Ab?Math.max(0,block-22-Ab):Math.round(block*0.06),wx=Ab&&Ad?Ad-Ab:0;
-  return Math.max(0,Math.round(dep+wx-pad))}catch(e){return 0}}
+  const km=JN_PHYS.routeKm(f.city)||0,maxEarly=km>4000?25:15;
+  return Math.max(-maxEarly,Math.round(dep+wx-pad))}catch(e){return 0}}
 function opsDelays(idx){
   INF.forEach(f=>{f.dly=0;f.rd=routineLate(f,idx)});OUTF.forEach(f=>{f.dly=0;f.rd=0});
   /* a late inbound aircraft cannot leave before it has turned round: pass its lateness on to the glued departure */
