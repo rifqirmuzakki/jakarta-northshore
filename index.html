@@ -4045,6 +4045,8 @@ function routineLate(f,idx){try{
   return Math.max(0,Math.round(dep+wx-pad))}catch(e){return 0}}
 function opsDelays(idx){
   INF.forEach(f=>{f.dly=0;f.rd=routineLate(f,idx)});OUTF.forEach(f=>{f.dly=0;f.rd=0});
+  /* a late inbound aircraft cannot leave before it has turned round: pass its lateness on to the glued departure */
+  (FULL||[]).forEach(e=>{if(e.k==='r'&&e.a&&e.d){const need=e.a.t+Math.max(e.a.dly||0,e.a.rd||0)+opsTurn(e.a)-e.d.t;if(need>(e.d.rd||0))e.d.rd=need}});
   if(!window.JN_OPS)return;
   incApply(idx);incHits(idx);
   opsDeriveAog(idx);opsDeriveWx(idx);
