@@ -2071,7 +2071,7 @@ function jnAirborneMin(city,dir,ac,id,day,std){const r0=jnRouteKm(city);if(!r0)r
     if(r.km>1500)atc=Math.round(jnU('atc|'+id+'|'+day)*5)}
   return Math.max(15,Math.round(r.km/((tas+wind)*1.852)*60/0.94)+atc)}
 /* scheduled block for a flight between Jakarta and a city: typical physics flight time + 22 min on the ground + padding (1.5%, at least 5 min), rounded UP to 5 min.
-   The same block is used both ways (timetable and aircraft rotation must agree); the flight itself is flown with the day's weather on top (see airborneMin). Short sectors keep the old estimate. */
+   Each direction has its own block (the jet stream helps eastbound flights); the flight itself is flown with the day's weather on top (see airborneMin). Short sectors keep the old estimate. */
 function jnBlockMin(city,dir){const r=jnRouteKm(city);if(!r||r.km<1500)return null;
   const A=jnAirborneMin(city,dir,r.km>4000?'Boeing 787-9':'Airbus A330-300');return A?Math.ceil((A+22+Math.max(5,Math.round(A*0.015)))/5)*5:null}
 window.JN_PHYS={airborneMin:jnAirborneMin,track:jnTrack,blockMin:jnBlockMin,routeKm:c=>{const r=jnRouteKm(c);return r?r.km:null}};
@@ -2713,7 +2713,7 @@ function tBlk(a,b){
   const km=(A&&B)?_km(A,B):1200;
   v=(a==='Gunungsitoli'||b==='Gunungsitoli')?190:scheduled5(22+km/(km>4000?820:700)*60);
   _blkOld.set(key,v);
-  if(!(a&&b)&&window.JN_PHYS){const pb=JN_PHYS.blockMin(a||b,'out');if(pb)v=pb}   /* Jakarta sectors: physics block with padding, rounded up to 5 */
+  if(!(a&&b)&&window.JN_PHYS){const pb=JN_PHYS.blockMin(a||b,a?'in':'out');if(pb)v=pb}   /* Jakarta sectors: physics block with padding, rounded up to 5 */
   _blk.set(key,v);return v}
 /* v176: weekly patterns. Rows may carry operating days (ISO digits, 1=Mon..7=Sun) as r[8]; none = daily. */
 const v176Dow=(()=>{const i=tDayIndex().idx;return ((i+3)%7+7)%7+1})();
@@ -2724,8 +2724,8 @@ const OUTF_ALL=FD.OUT.map(r=>v125SinWide(v111Equip(mkFl(r,true)))).sort((a,b)=>a
 const V190_MIN_TURN=85,V190_MOVES=[];
 (function(){const mod=x=>((x%1440)+1440)%1440,outs=new Map(OUTF_ALL.map(o=>[o.c+'|'+o.id.split(' ')[1]+'|'+o.city,o]));
   INF_ALL.forEach(f=>{const n=+f.id.split(' ')[1],o=outs.get(f.c+'|'+(n-1)+'|'+f.city);if(!o||o.city!==f.city)return;
-    const bo=tBlkOld(null,f.city),bn=tBlk(null,f.city),D=bn-bo;if(!(D>0))return;
-    const newTurn=mod((f.t-bo)-(o.t+bo))-2*D,shift=Math.max(0,Math.ceil((V190_MIN_TURN-newTurn)/5)*5);
+    const boO=tBlkOld(null,f.city),bnO=tBlk(null,f.city),boI=tBlkOld(f.city,null),bnI=tBlk(f.city,null),D=(bnO-boO)+(bnI-boI);if(D===0&&bnO===boO)return;
+    const newTurn=mod((f.t-boI)-(o.t+boO))-D,shift=Math.max(0,Math.ceil((V190_MIN_TURN-newTurn)/5)*5);
     if(shift>0&&f.t+shift<1440){V190_MOVES.push({id:f.id,out:o.id,from:f.t,to:f.t+shift});f.t+=shift}});
   INF_ALL.sort((a,b)=>a.t-b.t||a.id.localeCompare(b.id))})();
 const flRuns=(f,dow)=>!f.days||String(f.days).includes(String(dow));
@@ -4340,7 +4340,7 @@ window.SIMCORE.worldLegs=function(){const day=FLEET?FLEET.day:v176Day,out=[];
     [[INF_ALL,'in'],[OUTF_ALL,'out']].forEach(([L,dir])=>L.forEach(f=>{if(!flRuns(f,dow)||!effOn(f,d))return;
       const dl=d===day?Math.round(f.dly||0):0,t=d*1440+f.t;
       const physical=multiItinerary(dir==='out'?f:f.multiOut||f,dir==='out'?d:d-(f.multiShift||0));
-      const boundary=physical?.[dir==='out'?0:3],b=boundary?boundary.sta-boundary.std:tBlk(null,f.city);
+      const boundary=physical?.[dir==='out'?0:3],b=boundary?boundary.sta-boundary.std:(dir==='out'?tBlk(null,f.city):tBlk(f.city,null));
       const scheduledStd=boundary?boundary.std:(dir==='out'?t:t-b);
       const std=scheduledStd+dl,sta=(boundary?boundary.sta:(dir==='out'?t+b:t))+dl;
       const stop=V104_SECTORS[f.city]?.via||f.city;

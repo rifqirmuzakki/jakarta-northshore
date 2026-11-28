@@ -454,3 +454,5 @@ The track flown also varies: a small smooth sideways shift on every flight (up t
 Scheduled block times for Jakarta flights over 1,500 km now come from the flight physics: typical flight time, plus 22 minutes on the ground, plus 1.5% padding (at least 5 minutes), rounded up to 5 minutes. The same block is used in both directions so the timetable and the aircraft rotation agree. Shorter sectors keep the old estimate.
 
 Longer blocks would squeeze the aircraft's turnaround at the outstation, so for each outbound/inbound pair (GA 36 / GA 37 and so on) the inbound Jakarta slot moves later, in 5-minute steps, until the turnaround is at least 85 minutes. Departures from Jakarta do not move. The physics code now lives in its own early script (`jn-phys`) so the timetable can use it.
+
+Block times are directional: the jet stream helps eastbound flights, so Europe to Jakarta is about 80 to 90 minutes shorter than Jakarta to Europe, while Australia and Japan back to Jakarta are about 40 minutes longer. The inbound Jakarta slot only moves later when the outstation turnaround would drop below 85 minutes. Test: `tools/tests/turnaround.cjs`.
