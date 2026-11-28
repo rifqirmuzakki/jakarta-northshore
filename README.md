@@ -448,3 +448,9 @@ Arrivals into Jakarta still land when the airspace engine says; their departure 
 Flight times vary day to day: the jet stream (shared by all flights that day), each flight's chosen speed (about ±1%) and a few minutes of ATC are drawn from a seed of flight number and date, so a given flight on a given day always shows the same times. JKT to Amsterdam on an A350-900 ranges roughly 14h30 to 15h05.
 
 The track flown also varies: a small smooth sideways shift on every flight (up to about 22 km), and sometimes a detour around a storm cell of roughly 50–140 km sideways, centred 400–2,800 km out of Jakarta. Detours are more likely in the wet season (about one leg in four in November to March, about one in ten in the dry months) and flights leaving in the same six hours and heading the same way meet the same cell. A detour adds distance, so flight time goes up by a few minutes. Both handoffs (SID and STAR) never move. Test: `tools/tests/world-track.cjs`.
+
+## Realistic block times and return slots
+
+Scheduled block times for Jakarta flights over 1,500 km now come from the flight physics: typical flight time, plus 22 minutes on the ground, plus 1.5% padding (at least 5 minutes), rounded up to 5 minutes. The same block is used in both directions so the timetable and the aircraft rotation agree. Shorter sectors keep the old estimate.
+
+Longer blocks would squeeze the aircraft's turnaround at the outstation, so for each outbound/inbound pair (GA 36 / GA 37 and so on) the inbound Jakarta slot moves later, in 5-minute steps, until the turnaround is at least 85 minutes. Departures from Jakarta do not move. The physics code now lives in its own early script (`jn-phys`) so the timetable can use it.
