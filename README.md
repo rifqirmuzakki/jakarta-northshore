@@ -456,3 +456,7 @@ Scheduled block times for Jakarta flights over 1,500 km now come from the flight
 Longer blocks would squeeze the aircraft's turnaround at the outstation, so for each outbound/inbound pair (GA 36 / GA 37 and so on) the inbound Jakarta slot moves later, in 5-minute steps, until the turnaround is at least 85 minutes. Departures from Jakarta do not move. The physics code now lives in its own early script (`jn-phys`) so the timetable can use it.
 
 Block times are directional: the jet stream helps eastbound flights, so Europe to Jakarta is about 80 to 90 minutes shorter than Jakarta to Europe, while Australia and Japan back to Jakarta are about 40 minutes longer. The inbound Jakarta slot only moves later when the outstation turnaround would drop below 85 minutes. Test: `tools/tests/turnaround.cjs`.
+
+## Arrivals follow departure delay
+
+An inbound flight's lateness at Jakarta now comes from its departure delay at the outstation (the same daily draw the flight history uses), plus the day's weather on the flight time, minus the padding in its block. It is carried by `f.rd` and applied to the arrival slot together with any incident delay (the larger of the two counts). Flights are never moved earlier than their slot, and departures from Jakarta are unchanged.
