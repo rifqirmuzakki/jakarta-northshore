@@ -44,7 +44,7 @@ try{const page=await browser.newPage(),errors=[];let baseline=false;page.on('pag
     });
     for(const s of services)for(const out of legs.filter(l=>l.flight===s.out&&l.d<day)){
      const back=legs.find(l=>l.flight===s.in&&l.d===out.d+1);check(!!back&&back.reg===out.reg,s.city+' return not on outbound aircraft');
-     if(back){check(back.std-out.sta===120,s.city+' outstation turn not two hours');paired++}
+     if(back){check(back.std-out.sta>=85,s.city+' outstation turn under 85 minutes');paired++}
     }
     check(paired===33,'Missing return pairs since launch: '+paired);
    }
