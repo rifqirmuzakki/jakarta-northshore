@@ -472,3 +472,7 @@ The five Garuda Sydney pairs are spread through the day and kept inside Sydney's
 Eight Garuda returns that waited 6 to 11 hours at the outstation now leave about 1h50 to 1h55 after landing: GA 877, 873 and 879 (Seoul), GA 857 (Osaka), GA 921 (Haneda), GA 929 and 931 (Narita, now clear of the 23:00 curfew) and GA 971 (Medina). They are timetable amendments in `schedule-changes.js`. The real night stops (Seoul GA 875, Beijing GA 763, Seattle GA 43) and the Los Angeles overnight (GA 39) are unchanged.
 
 Seven more Garuda turnarounds of 4 to 5 hours were shortened (from 30 November): GA 995 Muscat, GA 993 Abu Dhabi, GA 973 and GA 969 Medina, GA 717 Melbourne and GA 953 Dubai now leave about 1h55 after landing, and GA 888 to Shanghai leaves Jakarta 2h05 later (15:10) so GA 885 turns in 2h05. All are amendments in `schedule-changes.js`.
+
+## Shorter narrow-body turnarounds at outstations (from 30 November)
+
+34 Garuda 737-800 returns that waited 2h30 to 5h20 in daytime at an outstation now leave 1h20 after landing (1h35 at Male, Xiamen and Da Nang). Each is a timetable amendment of the return flight's arrival time at Jakarta in `schedule-changes.js` (the return arrives earlier by the extra wait). Night stops are unchanged. After the change no daytime outstation wait over 2h30 remains and none is under 50 minutes.

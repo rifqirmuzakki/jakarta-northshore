@@ -2633,6 +2633,686 @@ window.JN_CHANGES_REPO={
    "set": {
     "time": 910
    }
+  },
+  {
+   "id": "chg_nb_ga617",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Jayapura: GA 617 lands Jakarta 12:00, 240 min earlier (turn 5h20 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "617"
+    }
+   ],
+   "set": {
+    "time": 720
+   }
+  },
+  {
+   "id": "chg_nb_ga435",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Lombok: GA 435 lands Jakarta 12:30, 200 min earlier (turn 4h40 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "435"
+    }
+   ],
+   "set": {
+    "time": 750
+   }
+  },
+  {
+   "id": "chg_nb_ga147",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Palembang: GA 147 lands Jakarta 16:15, 190 min earlier (turn 4h30 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "147"
+    }
+   ],
+   "set": {
+    "time": 975
+   }
+  },
+  {
+   "id": "chg_nb_ga441",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Lombok: GA 441 lands Jakarta 18:40, 180 min earlier (turn 4h20 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "441"
+    }
+   ],
+   "set": {
+    "time": 1120
+   }
+  },
+  {
+   "id": "chg_nb_ga165",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Batam: GA 165 lands Jakarta 21:50, 175 min earlier (turn 4h15 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "165"
+    }
+   ],
+   "set": {
+    "time": 1310
+   }
+  },
+  {
+   "id": "chg_nb_ga167",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Batam: GA 167 lands Jakarta 11:45, 170 min earlier (turn 4h10 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "167"
+    }
+   ],
+   "set": {
+    "time": 705
+   }
+  },
+  {
+   "id": "chg_nb_ga649",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Manado: GA 649 lands Jakarta 17:45, 165 min earlier (turn 4h05 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "649"
+    }
+   ],
+   "set": {
+    "time": 1065
+   }
+  },
+  {
+   "id": "chg_nb_ga169",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Batam: GA 169 lands Jakarta 16:15, 150 min earlier (turn 3h50 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "169"
+    }
+   ],
+   "set": {
+    "time": 975
+   }
+  },
+  {
+   "id": "chg_nb_ga187",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Medan: GA 187 lands Jakarta 18:50, 130 min earlier (turn 3h30 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "187"
+    }
+   ],
+   "set": {
+    "time": 1130
+   }
+  },
+  {
+   "id": "chg_nb_ga657",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Manado: GA 657 lands Jakarta 14:55, 130 min earlier (turn 3h30 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "657"
+    }
+   ],
+   "set": {
+    "time": 895
+   }
+  },
+  {
+   "id": "chg_nb_ga637",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Makassar: GA 637 lands Jakarta 16:10, 130 min earlier (turn 3h30 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "637"
+    }
+   ],
+   "set": {
+    "time": 970
+   }
+  },
+  {
+   "id": "chg_nb_ga179",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Medan: GA 179 lands Jakarta 13:05, 130 min earlier (turn 3h30 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "179"
+    }
+   ],
+   "set": {
+    "time": 785
+   }
+  },
+  {
+   "id": "chg_nb_ga507",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Balikpapan: GA 507 lands Jakarta 11:40, 125 min earlier (turn 3h25 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "507"
+    }
+   ],
+   "set": {
+    "time": 700
+   }
+  },
+  {
+   "id": "chg_nb_ga653",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Manado: GA 653 lands Jakarta 16:15, 125 min earlier (turn 3h25 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "653"
+    }
+   ],
+   "set": {
+    "time": 975
+   }
+  },
+  {
+   "id": "chg_nb_ga673",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Timika: GA 673 lands Jakarta 16:40, 120 min earlier (turn 3h20 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "673"
+    }
+   ],
+   "set": {
+    "time": 1000
+   }
+  },
+  {
+   "id": "chg_nb_ga149",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Palembang: GA 149 lands Jakarta 08:55, 110 min earlier (turn 3h10 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "149"
+    }
+   ],
+   "set": {
+    "time": 535
+   }
+  },
+  {
+   "id": "chg_nb_ga181",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Medan: GA 181 lands Jakarta 17:05, 110 min earlier (turn 3h10 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "181"
+    }
+   ],
+   "set": {
+    "time": 1025
+   }
+  },
+  {
+   "id": "chg_nb_ga407",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Denpasar: GA 407 lands Jakarta 11:15, 110 min earlier (turn 3h10 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "407"
+    }
+   ],
+   "set": {
+    "time": 675
+   }
+  },
+  {
+   "id": "chg_nb_ga437",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Lombok: GA 437 lands Jakarta 16:25, 110 min earlier (turn 3h10 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "437"
+    }
+   ],
+   "set": {
+    "time": 985
+   }
+  },
+  {
+   "id": "chg_nb_ga603",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Ambon: GA 603 lands Jakarta 16:50, 110 min earlier (turn 3h10 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "603"
+    }
+   ],
+   "set": {
+    "time": 1010
+   }
+  },
+  {
+   "id": "chg_nb_ga967",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Male: GA 967 lands Jakarta 20:00, 90 min earlier (turn 3h05 to 1h35)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "967"
+    }
+   ],
+   "set": {
+    "time": 1200
+   }
+  },
+  {
+   "id": "chg_nb_ga937",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Xiamen: GA 937 lands Jakarta 23:05, 90 min earlier (turn 3h05 to 1h35)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "937"
+    }
+   ],
+   "set": {
+    "time": 1385
+   }
+  },
+  {
+   "id": "chg_nb_ga687",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Ambon: GA 687 lands Jakarta 16:00, 105 min earlier (turn 3h05 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "687"
+    }
+   ],
+   "set": {
+    "time": 960
+   }
+  },
+  {
+   "id": "chg_nb_ga635",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Makassar: GA 635 lands Jakarta 18:35, 105 min earlier (turn 3h05 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "635"
+    }
+   ],
+   "set": {
+    "time": 1115
+   }
+  },
+  {
+   "id": "chg_nb_ga503",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Balikpapan: GA 503 lands Jakarta 19:50, 100 min earlier (turn 3h00 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "503"
+    }
+   ],
+   "set": {
+    "time": 1190
+   }
+  },
+  {
+   "id": "chg_nb_ga151",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Palembang: GA 151 lands Jakarta 12:10, 100 min earlier (turn 3h00 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "151"
+    }
+   ],
+   "set": {
+    "time": 730
+   }
+  },
+  {
+   "id": "chg_nb_ga779",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Da Nang: GA 779 lands Jakarta 18:15, 85 min earlier (turn 3h00 to 1h35)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "779"
+    }
+   ],
+   "set": {
+    "time": 1095
+   }
+  },
+  {
+   "id": "chg_nb_ga131",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Tanjung Pandan: GA 131 lands Jakarta 18:00, 90 min earlier (turn 2h50 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "131"
+    }
+   ],
+   "set": {
+    "time": 1080
+   }
+  },
+  {
+   "id": "chg_nb_ga501",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Balikpapan: GA 501 lands Jakarta 22:40, 90 min earlier (turn 2h50 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "501"
+    }
+   ],
+   "set": {
+    "time": 1360
+   }
+  },
+  {
+   "id": "chg_nb_ga533",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Palangkaraya: GA 533 lands Jakarta 10:50, 85 min earlier (turn 2h45 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "533"
+    }
+   ],
+   "set": {
+    "time": 650
+   }
+  },
+  {
+   "id": "chg_nb_ga555",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Tarakan: GA 555 lands Jakarta 13:30, 80 min earlier (turn 2h40 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "555"
+    }
+   ],
+   "set": {
+    "time": 810
+   }
+  },
+  {
+   "id": "chg_nb_ga153",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Palembang: GA 153 lands Jakarta 13:55, 80 min earlier (turn 2h40 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "153"
+    }
+   ],
+   "set": {
+    "time": 835
+   }
+  },
+  {
+   "id": "chg_nb_ga509",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Balikpapan: GA 509 lands Jakarta 21:25, 80 min earlier (turn 2h40 to 1h20)",
+   "createdAt": "2026-11-29T21:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "509"
+    }
+   ],
+   "set": {
+    "time": 1285
+   }
+  },
+  {
+   "id": "chg_nb_ga615",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround at Jayapura: GA 615 lands Jakarta 12:00, 180 min earlier (turn 4h20 to 1h20)",
+   "createdAt": "2026-11-29T21:10:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "615"
+    }
+   ],
+   "set": {
+    "time": 720
+   }
   }
  ],
  "ops": [
