@@ -462,3 +462,7 @@ Block times are directional: the jet stream helps eastbound flights, so Europe t
 An inbound flight's lateness at Jakarta now comes from its departure delay at the outstation (the same daily draw the flight history uses), plus the day's weather on the flight time, minus the padding in its block. It is carried by `f.rd` and applied to the arrival slot together with any incident delay (the larger of the two counts). Flights are never moved earlier than their slot, and departures from Jakarta are unchanged.
 
 Inbound flights can also land early: by up to 15 minutes, or 25 on long-haul, when the day's weather and a punctual departure give them time in hand. A late departure makes up time first, and only the time left over shows as an early arrival.
+
+## Garuda Sydney timetable (from 30 November)
+
+The five Garuda Sydney pairs are spread through the day and kept inside Sydney's 06:00 to 23:00 local window for every landing and departure. Jakarta departures: GA 732 04:50, GA 730 07:45, GA 62 10:15, GA 736 21:30, GA 734 23:50. Jakarta arrivals: GA 63 10:35, GA 737 13:40, GA 735 16:00, GA 733 20:55, GA 731 23:50. GA 62/63 (Jakarta, Sydney, Buenos Aires) now stops 1h10 in Sydney and 2h in Buenos Aires; that is set in the itinerary data and applies to every date. Turnarounds in Sydney are 1h45 to 1h50. The other Garuda return retimes (GA 979, 981, 925) are in `schedule-changes.js`.

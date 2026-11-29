@@ -2095,26 +2095,6 @@ window.JN_CHANGES_REPO={
    ]
   },
   {
-   "id": "chg_retime_ga733",
-   "v": 1,
-   "scope": "timetable",
-   "kind": "amend",
-   "from": "2026-11-30",
-   "to": null,
-   "note": "Sydney: GA 733 leaves Sydney 23:20 (Jakarta time) for a shorter turnaround",
-   "createdAt": "2026-11-29T12:00:00.000Z",
-   "targets": [
-    {
-     "dir": "IN",
-     "carrier": "GA",
-     "number": "733"
-    }
-   ],
-   "set": {
-    "time": 410
-   }
-  },
-  {
    "id": "chg_retime_ga979",
    "v": 1,
    "scope": "timetable",
@@ -2172,6 +2152,186 @@ window.JN_CHANGES_REPO={
    ],
    "set": {
     "time": 975
+   }
+  },
+  {
+   "id": "chg_syd_ga732",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Sydney spread (Garuda): GA 732 leaves Jakarta 04:50",
+   "createdAt": "2026-11-29T15:00:00.000Z",
+   "targets": [
+    {
+     "dir": "OUT",
+     "carrier": "GA",
+     "number": "732"
+    }
+   ],
+   "set": {
+    "time": 290
+   }
+  },
+  {
+   "id": "chg_syd_ga733",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Sydney spread (Garuda): GA 733 lands Jakarta 20:55 (leaves Sydney 17:25 local)",
+   "createdAt": "2026-11-29T15:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "733"
+    }
+   ],
+   "set": {
+    "time": 1255
+   }
+  },
+  {
+   "id": "chg_syd_ga730",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Sydney spread (Garuda): GA 730 leaves Jakarta 07:45",
+   "createdAt": "2026-11-29T15:00:00.000Z",
+   "targets": [
+    {
+     "dir": "OUT",
+     "carrier": "GA",
+     "number": "730"
+    }
+   ],
+   "set": {
+    "time": 465
+   }
+  },
+  {
+   "id": "chg_syd_ga731",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Sydney spread (Garuda): GA 731 lands Jakarta 23:50 (leaves Sydney 20:20 local)",
+   "createdAt": "2026-11-29T15:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "731"
+    }
+   ],
+   "set": {
+    "time": 1430
+   }
+  },
+  {
+   "id": "chg_syd_ga62",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Sydney spread (Garuda): GA 62 leaves Jakarta 10:15 (Sydney 1h10 stops, Buenos Aires 2h)",
+   "createdAt": "2026-11-29T15:00:00.000Z",
+   "targets": [
+    {
+     "dir": "OUT",
+     "carrier": "GA",
+     "number": "62"
+    }
+   ],
+   "set": {
+    "time": 615
+   }
+  },
+  {
+   "id": "chg_syd_ga736",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Sydney spread (Garuda): GA 736 leaves Jakarta 21:30",
+   "createdAt": "2026-11-29T15:00:00.000Z",
+   "targets": [
+    {
+     "dir": "OUT",
+     "carrier": "GA",
+     "number": "736"
+    }
+   ],
+   "set": {
+    "time": 1290
+   }
+  },
+  {
+   "id": "chg_syd_ga737",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Sydney spread (Garuda): GA 737 lands Jakarta 13:40 (leaves Sydney 10:10 local)",
+   "createdAt": "2026-11-29T15:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "737"
+    }
+   ],
+   "set": {
+    "time": 820
+   }
+  },
+  {
+   "id": "chg_syd_ga734",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Sydney spread (Garuda): GA 734 leaves Jakarta 23:50",
+   "createdAt": "2026-11-29T15:00:00.000Z",
+   "targets": [
+    {
+     "dir": "OUT",
+     "carrier": "GA",
+     "number": "734"
+    }
+   ],
+   "set": {
+    "time": 1430
+   }
+  },
+  {
+   "id": "chg_syd_ga735",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Sydney spread (Garuda): GA 735 lands Jakarta 16:00 (leaves Sydney 12:30 local)",
+   "createdAt": "2026-11-29T15:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "735"
+    }
+   ],
+   "set": {
+    "time": 960
    }
   }
  ],
