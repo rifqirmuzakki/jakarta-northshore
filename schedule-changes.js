@@ -2093,6 +2093,86 @@ window.JN_CHANGES_REPO={
      "tz": "America/Los_Angeles"
     }
    ]
+  },
+  {
+   "id": "chg_retime_ga733",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Sydney: GA 733 leaves Sydney 23:20 (Jakarta time) for a shorter turnaround",
+   "createdAt": "2026-11-29T12:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "733"
+    }
+   ],
+   "set": {
+    "time": 410
+   }
+  },
+  {
+   "id": "chg_retime_ga979",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Fukuoka: GA 979 leaves 09:05 (Jakarta time) for a shorter turnaround",
+   "createdAt": "2026-11-29T12:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "979"
+    }
+   ],
+   "set": {
+    "time": 965
+   }
+  },
+  {
+   "id": "chg_retime_ga981",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Sapporo: GA 981 leaves 10:05 (Jakarta time) for a shorter turnaround",
+   "createdAt": "2026-11-29T12:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "981"
+    }
+   ],
+   "set": {
+    "time": 1125
+   }
+  },
+  {
+   "id": "chg_retime_ga925",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Tokyo Haneda: GA 925 leaves 08:35 (Jakarta time) for a shorter turnaround",
+   "createdAt": "2026-11-29T12:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "925"
+    }
+   ],
+   "set": {
+    "time": 975
+   }
   }
  ],
  "ops": [
