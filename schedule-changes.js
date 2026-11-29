@@ -2493,6 +2493,146 @@ window.JN_CHANGES_REPO={
    "set": {
     "time": 545
    }
+  },
+  {
+   "id": "chg_mt_ga995",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround: GA 995 Muscat: lands Jakarta 19:05 (leaves Muscat 08:25 local)",
+   "createdAt": "2026-11-29T20:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "995"
+    }
+   ],
+   "set": {
+    "time": 1145
+   }
+  },
+  {
+   "id": "chg_mt_ga993",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround: GA 993 Abu Dhabi: lands Jakarta 19:20 (leaves Abu Dhabi 08:15 local)",
+   "createdAt": "2026-11-29T20:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "993"
+    }
+   ],
+   "set": {
+    "time": 1160
+   }
+  },
+  {
+   "id": "chg_mt_ga973",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround: GA 973 Medina: lands Jakarta 19:05 (leaves Medina 05:10 local)",
+   "createdAt": "2026-11-29T20:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "973"
+    }
+   ],
+   "set": {
+    "time": 1145
+   }
+  },
+  {
+   "id": "chg_mt_ga717",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround: GA 717 Melbourne: lands Jakarta 17:30 (leaves Melbourne 14:20 local)",
+   "createdAt": "2026-11-29T20:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "717"
+    }
+   ],
+   "set": {
+    "time": 1050
+   }
+  },
+  {
+   "id": "chg_mt_ga953",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround: GA 953 Dubai: lands Jakarta 12:15 (leaves Dubai 01:10 local)",
+   "createdAt": "2026-11-29T20:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "953"
+    }
+   ],
+   "set": {
+    "time": 735
+   }
+  },
+  {
+   "id": "chg_mt_ga969",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround: GA 969 Medina: lands Jakarta 21:55 (leaves Medina 08:00 local)",
+   "createdAt": "2026-11-29T20:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "969"
+    }
+   ],
+   "set": {
+    "time": 1315
+   }
+  },
+  {
+   "id": "chg_mt_ga888",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround: GA 888 Shanghai: leaves Jakarta 15:10, 2h05 later, so the turn before GA 885 is 2h05",
+   "createdAt": "2026-11-29T20:00:00.000Z",
+   "targets": [
+    {
+     "dir": "OUT",
+     "carrier": "GA",
+     "number": "888"
+    }
+   ],
+   "set": {
+    "time": 910
+   }
   }
  ],
  "ops": [
