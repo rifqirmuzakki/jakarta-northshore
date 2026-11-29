@@ -3313,6 +3313,270 @@ window.JN_CHANGES_REPO={
    "set": {
     "time": 720
    }
+  },
+  {
+   "id": "chg_routes_bandung",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "add",
+   "from": "2026-12-01",
+   "retFrom": "2026-12-01",
+   "note": "New regional service Bandung (BDO): GA 1100 to 1103, ATR 72-600, two daily round trips",
+   "createdAt": "2026-11-29T22:00:00.000Z",
+   "rows": {
+    "OUT": [
+     [
+      "GA",
+      "1100",
+      "Bandung",
+      430,
+      "T1",
+      "D",
+      "ATR 72-600",
+      "GA-CHG-BDO-1100"
+     ],
+     [
+      "GA",
+      "1102",
+      "Bandung",
+      990,
+      "T1",
+      "D",
+      "ATR 72-600",
+      "GA-CHG-BDO-1102"
+     ]
+    ],
+    "IN": [
+     [
+      "GA",
+      "1101",
+      "Bandung",
+      555,
+      "T1",
+      "D",
+      "ATR 72-600",
+      "GA-CHG-BDO-1100"
+     ],
+     [
+      "GA",
+      "1103",
+      "Bandung",
+      1115,
+      "T1",
+      "D",
+      "ATR 72-600",
+      "GA-CHG-BDO-1102"
+     ]
+    ]
+   },
+   "airports": [
+    {
+     "city": "Bandung",
+     "code": "BDO",
+     "lat": -6.9006,
+     "lon": 107.5763,
+     "region": "E",
+     "tz": "Asia/Jakarta"
+    }
+   ]
+  },
+  {
+   "id": "chg_routes_kertajati",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "add",
+   "from": "2026-12-01",
+   "retFrom": "2026-12-01",
+   "note": "New regional service Kertajati (KJT): GA 1110 to 1113, ATR 72-600, two daily round trips",
+   "createdAt": "2026-11-29T22:00:00.000Z",
+   "rows": {
+    "OUT": [
+     [
+      "GA",
+      "1110",
+      "Kertajati",
+      500,
+      "T1",
+      "D",
+      "ATR 72-600",
+      "GA-CHG-KJT-1110"
+     ],
+     [
+      "GA",
+      "1112",
+      "Kertajati",
+      1060,
+      "T1",
+      "D",
+      "ATR 72-600",
+      "GA-CHG-KJT-1112"
+     ]
+    ],
+    "IN": [
+     [
+      "GA",
+      "1111",
+      "Kertajati",
+      625,
+      "T1",
+      "D",
+      "ATR 72-600",
+      "GA-CHG-KJT-1110"
+     ],
+     [
+      "GA",
+      "1113",
+      "Kertajati",
+      1185,
+      "T1",
+      "D",
+      "ATR 72-600",
+      "GA-CHG-KJT-1112"
+     ]
+    ]
+   },
+   "airports": [
+    {
+     "city": "Kertajati",
+     "code": "KJT",
+     "lat": -6.6489,
+     "lon": 108.1667,
+     "region": "E",
+     "tz": "Asia/Jakarta"
+    }
+   ]
+  },
+  {
+   "id": "chg_routes_batukaras",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "add",
+   "from": "2026-12-01",
+   "retFrom": "2026-12-01",
+   "note": "New regional service Batukaras (CJN): GA 1120 to 1123, ATR 72-600, two daily round trips",
+   "createdAt": "2026-11-29T22:00:00.000Z",
+   "rows": {
+    "OUT": [
+     [
+      "GA",
+      "1120",
+      "Batukaras",
+      570,
+      "T1",
+      "D",
+      "ATR 72-600",
+      "GA-CHG-CJN-1120"
+     ],
+     [
+      "GA",
+      "1122",
+      "Batukaras",
+      920,
+      "T1",
+      "D",
+      "ATR 72-600",
+      "GA-CHG-CJN-1122"
+     ]
+    ],
+    "IN": [
+     [
+      "GA",
+      "1121",
+      "Batukaras",
+      715,
+      "T1",
+      "D",
+      "ATR 72-600",
+      "GA-CHG-CJN-1120"
+     ],
+     [
+      "GA",
+      "1123",
+      "Batukaras",
+      1065,
+      "T1",
+      "D",
+      "ATR 72-600",
+      "GA-CHG-CJN-1122"
+     ]
+    ]
+   },
+   "airports": [
+    {
+     "city": "Batukaras",
+     "code": "CJN",
+     "lat": -7.7206,
+     "lon": 108.4889,
+     "region": "E",
+     "tz": "Asia/Jakarta"
+    }
+   ]
+  },
+  {
+   "id": "chg_routes_cilacap",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "add",
+   "from": "2026-12-01",
+   "retFrom": "2026-12-01",
+   "note": "New regional service Cilacap (CXP): GA 1130 to 1133, ATR 72-600, two daily round trips",
+   "createdAt": "2026-11-29T22:00:00.000Z",
+   "rows": {
+    "OUT": [
+     [
+      "GA",
+      "1130",
+      "Cilacap",
+      400,
+      "T1",
+      "D",
+      "ATR 72-600",
+      "GA-CHG-CXP-1130"
+     ],
+     [
+      "GA",
+      "1132",
+      "Cilacap",
+      850,
+      "T1",
+      "D",
+      "ATR 72-600",
+      "GA-CHG-CXP-1132"
+     ]
+    ],
+    "IN": [
+     [
+      "GA",
+      "1131",
+      "Cilacap",
+      555,
+      "T1",
+      "D",
+      "ATR 72-600",
+      "GA-CHG-CXP-1130"
+     ],
+     [
+      "GA",
+      "1133",
+      "Cilacap",
+      1005,
+      "T1",
+      "D",
+      "ATR 72-600",
+      "GA-CHG-CXP-1132"
+     ]
+    ]
+   },
+   "airports": [
+    {
+     "city": "Cilacap",
+     "code": "CXP",
+     "lat": -7.6456,
+     "lon": 109.0339,
+     "region": "E",
+     "tz": "Asia/Jakarta"
+    }
+   ]
   }
  ],
  "ops": [
