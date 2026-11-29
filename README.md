@@ -466,3 +466,7 @@ Inbound flights can also land early: by up to 15 minutes, or 25 on long-haul, wh
 ## Garuda Sydney timetable (from 30 November)
 
 The five Garuda Sydney pairs are spread through the day and kept inside Sydney's 06:00 to 23:00 local window for every landing and departure. Jakarta departures: GA 732 04:50, GA 730 07:45, GA 62 10:15, GA 736 21:30, GA 734 23:50. Jakarta arrivals: GA 63 10:35, GA 737 13:40, GA 735 16:00, GA 733 20:55, GA 731 23:50. GA 62/63 (Jakarta, Sydney, Buenos Aires) now stops 1h10 in Sydney and 2h in Buenos Aires; that is set in the itinerary data and applies to every date. Turnarounds in Sydney are 1h45 to 1h50. The other Garuda return retimes (GA 979, 981, 925) are in `schedule-changes.js`.
+
+## Shorter long-haul turnarounds (from 30 November)
+
+Eight Garuda returns that waited 6 to 11 hours at the outstation now leave about 1h50 to 1h55 after landing: GA 877, 873 and 879 (Seoul), GA 857 (Osaka), GA 921 (Haneda), GA 929 and 931 (Narita, now clear of the 23:00 curfew) and GA 971 (Medina). They are timetable amendments in `schedule-changes.js`. The real night stops (Seoul GA 875, Beijing GA 763, Seattle GA 43) and the Los Angeles overnight (GA 39) are unchanged.

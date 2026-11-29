@@ -2333,6 +2333,166 @@ window.JN_CHANGES_REPO={
    "set": {
     "time": 960
    }
+  },
+  {
+   "id": "chg_lt_ga877",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround: GA 877 Seoul: lands Jakarta 15:20 (leaves Seoul 10:15 local)",
+   "createdAt": "2026-11-29T18:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "877"
+    }
+   ],
+   "set": {
+    "time": 920
+   }
+  },
+  {
+   "id": "chg_lt_ga873",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround: GA 873 Seoul: lands Jakarta 01:35 (leaves Seoul 20:30 local)",
+   "createdAt": "2026-11-29T18:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "873"
+    }
+   ],
+   "set": {
+    "time": 95
+   }
+  },
+  {
+   "id": "chg_lt_ga879",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround: GA 879 Seoul: lands Jakarta 11:20 (leaves Seoul 06:15 local)",
+   "createdAt": "2026-11-29T18:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "879"
+    }
+   ],
+   "set": {
+    "time": 680
+   }
+  },
+  {
+   "id": "chg_lt_ga857",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround: GA 857 Osaka: lands Jakarta 00:10 (leaves Osaka 18:50 local)",
+   "createdAt": "2026-11-29T18:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "857"
+    }
+   ],
+   "set": {
+    "time": 10
+   }
+  },
+  {
+   "id": "chg_lt_ga921",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround: GA 921 Tokyo Haneda: lands Jakarta 02:30 (leaves Haneda 20:50 local)",
+   "createdAt": "2026-11-29T18:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "921"
+    }
+   ],
+   "set": {
+    "time": 150
+   }
+  },
+  {
+   "id": "chg_lt_ga929",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround: GA 929 Tokyo Narita: lands Jakarta 04:20 (leaves Narita 22:35 local, before the 23:00 curfew)",
+   "createdAt": "2026-11-29T18:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "929"
+    }
+   ],
+   "set": {
+    "time": 260
+   }
+  },
+  {
+   "id": "chg_lt_ga931",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround: GA 931 Tokyo Narita: lands Jakarta 14:45 (leaves Narita 09:00 local)",
+   "createdAt": "2026-11-29T18:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "931"
+    }
+   ],
+   "set": {
+    "time": 885
+   }
+  },
+  {
+   "id": "chg_lt_ga971",
+   "v": 1,
+   "scope": "timetable",
+   "kind": "amend",
+   "from": "2026-11-30",
+   "to": null,
+   "note": "Shorter turnaround: GA 971 Medina: lands Jakarta 09:05 (leaves Medina 19:10 local)",
+   "createdAt": "2026-11-29T18:00:00.000Z",
+   "targets": [
+    {
+     "dir": "IN",
+     "carrier": "GA",
+     "number": "971"
+    }
+   ],
+   "set": {
+    "time": 545
+   }
   }
  ],
  "ops": [
