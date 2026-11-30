@@ -3628,10 +3628,11 @@ function tRoll(idx){
     for(const o of (window.JN_OPS?JN_OPS.swapsOn(d):[])){
       if(Array.isArray(o.departures))continue;
       const u=P.unitByArr.get(o.arrivals[0]),w=P.unitByArr.get(o.arrivals[1]);
-      if(!u||!w||u.fkey!==w.fkey||u.t!==w.t||used.has(u.i)||used.has(w.i))continue;
+      if(!u||!w||u.fkey!==w.fkey||used.has(u.i)||used.has(w.i))continue;
+      if(u.t!==w.t&&!((u.t==='r'&&w.t==='ov')||(u.t==='ov'&&w.t==='r')))continue;   // a turn may trade with an aircraft parked for the night
       const A=rollSlot(K2C.get(u.v.k116),d),B=rollSlot(K2C.get(w.v.k116),d);if(A===B)continue;
       const tauO=Math.min(1439,Math.max(u.a.t,w.a.t)+1);
-      if(!(u.d.t>tauO&&w.d.t>tauO))continue;          // both aircraft must have arrived before either departs; otherwise the swap is physically impossible
+      if(!((u.t!=='r'||u.d.t>tauO)&&(w.t!=='r'||w.d.t>tauO)))continue;          // both aircraft must have arrived before either departs; otherwise the swap is physically impossible (an overnight stay leaves tomorrow)
       used.add(u.i);used.add(w.i);
       evs.push({k:'swap',key:u.fkey,sA:A,sB:B,tau:tauO,u:u.i,w:w.i,ops:true})}
     /* operational spare takeover: a spare from the idle pool takes over the line of the aircraft arriving on that flight */
@@ -3993,19 +3994,21 @@ function routineDecide(ev,P,used){
   const a1=u1.a,d1=u1.d,turn1=opsTurn(a1),rd1=routineLate(a1,d),L1=Math.max(0,a1.t+rd1+turn1-d1.t);
   let best=null;
   P.units.forEach(u2=>{
-    if(u2===u1||u2.t!=='r'||u2.fkey!==u1.fkey||used.has(u2.i)||!runs(u2.a)||!runs(u2.d))return;
+    if(u2===u1||(u2.t!=='r'&&u2.t!=='ov')||u2.fkey!==u1.fkey||used.has(u2.i)||!runs(u2.a))return;
+    const ov=u2.t==='ov';if(!ov&&!runs(u2.d))return;
     const a2=u2.a,d2=u2.d;
     if(d2.c!==a1.c||!v111SameType(d2,a1)||!v111SameType(d1,a2))return;
-    if(!(d1.t>a2.t+rollMinT(a2)-1)||!(d2.t>a1.t))return;
-    const tau=Math.min(1439,Math.max(a1.t,a2.t)+1);if(!(d1.t>tau&&d2.t>tau))return;
-    const rd2=routineLate(a2,d),L2=Math.max(0,a2.t+rd2+opsTurn(a2)-d2.t);
-    const M1=Math.max(0,a2.t+rd2+opsTurn(a2)-d1.t),M2=Math.max(0,a1.t+rd1+turn1-d2.t);
+    if(!ov&&(!(d1.t>a2.t+rollMinT(a2)-1)||!(d2.t>a1.t)))return;
+    const tau=Math.min(1439,Math.max(a1.t,a2.t)+1);if(!(d1.t>tau&&(ov||d2.t>tau)))return;
+    /* an aircraft parked for the night leaves tomorrow morning, so d2 is on the next day */
+    const d2t=d2.t+(ov?1440:0),rd2=routineLate(a2,d),L2=ov?0:Math.max(0,a2.t+rd2+opsTurn(a2)-d2.t);
+    const M1=Math.max(0,a2.t+rd2+opsTurn(a2)-d1.t),M2=Math.max(0,a1.t+rd1+turn1-d2t);
     const benefit=(L1+L2)-(M1+M2);
     if(benefit<(ev.minSave||30)||Math.max(M1,M2)>=Math.max(L1,L2))return;
     if(!best||benefit>best.benefit||(benefit===best.benefit&&u2.i<best.u.i))best={u:u2,benefit,M1,M2,L1,L2}});
   if(!best)return note('waiting, no aircraft available to swap');
   used.add(u1.i);used.add(best.u.i);
-  return {kind:'swap',arrivals:[a1.id,best.u.a.id],note:'Controller: swapped the next departure with '+best.u.d.id+' ('+best.u.d.city+'); combined lateness '+Math.round(best.L1+best.L2)+' to '+Math.round(best.M1+best.M2)+' min'}}
+  return {kind:'swap',arrivals:[a1.id,best.u.a.id],note:'Controller: swapped the next departure with '+best.u.d.id+' ('+best.u.d.city+')'+(best.u.t==='ov'?' (aircraft parked overnight)':'')+'; combined lateness '+Math.round(best.L1+best.L2)+' to '+Math.round(best.M1+best.M2)+' min'}}
 function ctlDecide(ev,P,used){
   if(ev.routine)return routineDecide(ev,P,used);
   const d=dayNumOf(ev.date),dow=tDow(d),runs=f=>flRuns(f,dow);
@@ -4145,6 +4148,26 @@ function opsSwapOptions(flightId,minutes){
       const o={arrivals:[a1.id,a2.id],departures:[d1.id,d2.id],atMin:tau,tails:[t1.reg,t2.reg],other:{arrival:a2.id,next:d2.id,city:d2.city,sched:d2.t},ready,saved:Math.round(saved),total:Math.round(total),
         takes,affected:m1.n+m2.n};
       all.push(o);if(saved>0)opts.push(o)}});
+  /* aircraft parked at Jakarta for the night can take this departure too: the late aircraft then takes that aircraft's departure tomorrow morning */
+  fl.tails.forEach(t2=>{
+    if(t2===t1)return;
+    const L2=opsLegsAfter(t2,day);
+    for(let i2=0;i2<L2.length;i2++){
+      const x=L2[i2];
+      if(x.k!=='a'||x.day!==day||x.multi||x.cx||(L2[i2+1]&&L2[i2+1].day===day))continue;       // its last leg today is this arrival: it stays the night
+      const a2=x.f,u2=P.unitByArr.get(a2.id);
+      if(!u2||u2.t!=='ov'||a2===a1||!runs(a2))continue;
+      const d2=u2.d;if(seen.has(d2.id))continue;
+      if(d2.c!==a1.c||!v111SameType(d2,a1)||!v111SameType(d1,a2))continue;
+      const tau=Math.min(1439,Math.max(a1.t,a2.t)+1);if(!(d1.t>tau))continue;
+      const N1=L1.slice(0,i1+1).map(l=>({...l})),N2=[...L2.slice(0,i2+1),...L1.slice(j1)].map(l=>({...l}));
+      const c1=opsChain(N1,inj1),c2=opsChain(N2,inj1);
+      const base2=opsMeasure(opsChain(L2.map(l=>({...l})),inj1),day),m1=opsMeasure(c1,day),m2=opsMeasure(c2,day);
+      const total=m1.total+m2.total,saved=waitM.total+base2.total-total;
+      seen.add(d2.id);
+      const takes=c2.filter(l=>l.k==='d'&&l.day===day&&l.f===d1).map(l=>({flight:l.f.id,city:l.f.city,sched:l.f.t,delay:Math.round(l.dly),tail:t2.reg})),ready=!takes.some(t=>t.delay>=5);
+      const o={arrivals:[a1.id,a2.id],atMin:tau,tails:[t1.reg,t2.reg],other:{arrival:a2.id,next:d2.id,city:d2.city+' · tomorrow',sched:d2.t},ready,saved:Math.round(saved),total:Math.round(total),takes,affected:m1.n+m2.n,overnight:true};
+      all.push(o);if(saved>0)opts.push(o);break}});
   opts.sort((p,q)=>q.saved-p.saved||p.affected-q.affected);
   all.sort((p,q)=>q.saved-p.saved||p.other.sched-q.other.sched);
   return {supported:true,tail:t1.reg,next:{id:d1.id,city:d1.city,sched:d1.t},wait:{total:Math.round(waitM.total),n:waitM.n,legs:opsLegList(wait,day,t1.reg)},options:opts.slice(0,5),all:all.slice(0,80)}}
@@ -4260,6 +4283,46 @@ function fullFromCore(){
         if(A&&runs(A.a)&&flRuns(A.a,prev)&&effOn(A.a,v176Day-1))out.push(Object.assign({},e));else out.push({k:'d',d:e.d})}}
       else out.push(Object.assign({},e))});
     return out}catch(err){console.error('ground pairing from the aircraft plan:',err);return null}}
+/* exchange the next departures of two aircraft in the ground pairing (FULL). A turn (r) can trade with an overnight stay (ovA): they swap kind. */
+const ferDepOf=z=>z.k==='r'?z.d:(z.k==='ovA'?z.od:null),ferIsAc=z=>z.k==='r'||z.k==='ovA';
+function exchangeDeps(x,y){
+  const dx=ferDepOf(x),dy=ferDepOf(y);
+  if(x.k===y.k){if(x.k==='r'){x.d=dy;y.d=dx}else{x.od=dy;y.od=dx}}
+  else{const r=x.k==='r'?x:y,o=x.k==='r'?y:x,dr=ferDepOf(r),dov=ferDepOf(o);
+    r.k='ovA';r.od=dov;delete r.d;r.long=true;o.k='r';o.d=dr;delete o.od;o.long=false}}
+/* second pass of the controller, on what the ground simulation actually produced: a rotation whose departure is going out late (Garuda 15 minutes or more, other airlines 60) gives its departure to a ready aircraft of the same type,
+   either a turn that is not late or an aircraft parked for the night, and takes that aircraft's next departure instead. Returns how many swaps were made; the caller then runs the simulation again. */
+const GROUND_SWAP_LOG=[];
+function swapPass(){
+  GROUND_SWAP_LOG.length=0;
+  try{
+    if(!window.JN_OPS||JN_OPS.controller!=='auto'&&JN_OPS.controller!==undefined&&false)return 0;
+    const di=tDayIndex().idx,ds=incDs(di),used=new Set(),hmm=m=>incHm(m);
+    const rot=ENTS.filter(e=>e.a&&e.d&&e.hasD&&Number.isFinite(e.onblock)&&Number.isFinite(e.pushT)&&!e.a.cx&&!e.d.cx&&TAIL_CARR.has(e.a.c));
+    const ovn=ENTS.filter(e=>e.ovn&&e.a&&e.overnightOut&&Number.isFinite(e.onblock)&&!e.a.cx&&TAIL_CARR.has(e.a.c));
+    const lateOf=e=>e.pushT/60-e.d.t;
+    const late=rot.filter(e=>lateOf(e)>(e.a.c==='GA'?15:60)).sort((p,q)=>lateOf(q)-lateOf(p));
+    let n=0;
+    late.forEach(e1=>{
+      if(used.has(e1))return;
+      const a1=e1.a,d1=e1.d,L1=lateOf(e1),R1=e1.onblock/60+opsTurn(a1),save=a1.c==='GA'?5:30;
+      let best=null;
+      const consider=(e2,d2t,L2,kind)=>{
+        if(used.has(e2)||e2===e1)return;
+        const a2=e2.a,d2=kind==='ov'?e2.overnightOut:e2.d;
+        if(a2.c!==a1.c||!v111SameType(d2,a1)||!v111SameType(d1,a2))return;
+        const R2=e2.onblock/60+opsTurn(a2),M1=Math.max(0,R2-d1.t),M2=Math.max(0,R1-d2t),benefit=(L1+L2)-(M1+M2);
+        if(benefit<save||Math.max(M1,M2)>=Math.max(L1,L2))return;
+        if(!best||benefit>best.benefit)best={e2,kind,d2,benefit,M1,M2,L2}};
+      rot.forEach(e2=>{if(e2.d.c===d1.c)consider(e2,e2.d.t,Math.max(0,lateOf(e2)),'r')});
+      ovn.forEach(e2=>consider(e2,e2.overnightOut.t+1440,0,'ov'));
+      if(!best)return;
+      const x=FULL.find(z=>ferIsAc(z)&&z.a===a1),y=FULL.find(z=>ferIsAc(z)&&z.a===best.e2.a);
+      if(!x||!y||x===y)return;
+      exchangeDeps(x,y);used.add(e1);used.add(best.e2);n++;
+      GROUND_SWAP_LOG.push({date:ds,flight:a1.id,nextDeparture:d1.id,lateMin:Math.round(L1),swappedWith:best.d2.id+' ('+best.d2.city+')',parkedOvernight:best.kind==='ov',afterMin:Math.round(best.M1+best.M2+best.L2),decision:'swap',at:hmm(Math.max(0,a1.t+ (e1.onblock/60-a1.t))),
+        note:'Controller: swapped the next departure with '+best.d2.id+' ('+best.d2.city+')'+(best.kind==='ov'?' (aircraft parked overnight)':'')+'; combined lateness '+Math.round(L1+best.L2)+' to '+Math.round(best.M1+best.M2)+' min'})});
+    return n}catch(err){console.error('ground swap pass:',err);return 0}}
 function bake(pct){
   RES=new Array(NN);RWY.forEach(r=>{r.busy=[]});STAT={arrDelay:[],pushDelay:[],holdWait:[],cnt:0,unassigned:0,flights:0};
   if(!FULL){
@@ -4273,8 +4336,13 @@ function bake(pct){
     try{const di=tDayIndex().idx,R=tRoll(di),day=R.days.get(di),U=tPlan().units;
       (day?day.evs:[]).forEach(e=>{if(e.k==='mx'&&e.ops){const u=U[e.u];const x=FULL.find(z=>z.k==='r'&&z.a===u.a&&z.d===u.d);if(x){x.k='a';delete x.d;FULL.push({d:u.d,k:'d'})}return}
         if(e.k!=='swap')return;const u=U[e.u],w=U[e.w];
-        if(u.t==='r'){const x=FULL.find(z=>z.k==='r'&&z.a===u.a&&z.d===u.d),y=FULL.find(z=>z.k==='r'&&z.a===w.a&&z.d===w.d);if(x&&y){x.d=w.d;y.d=u.d}}
-        else{const x=FULL.find(z=>z.k==='ovA'&&z.a===u.a),y=FULL.find(z=>z.k==='ovA'&&z.a===w.a);if(x&&y){const t=x.od;x.od=y.od;y.od=t}}})
+        /* the swap is between aircraft, so find the entries by what they hold now (earlier swaps may already have moved a departure):
+           a departure-keyed swap exchanges the two departures, an arrival-keyed one exchanges the next departures of the two arriving aircraft.
+           An overnight stay (ovA, with the morning departure in od) can trade with a turn (r): the two entries then change kind. */
+        const x=e.late?FULL.find(z=>ferIsAc(z)&&ferDepOf(z)===u.d):FULL.find(z=>ferIsAc(z)&&z.a===u.a),
+              y=e.late?FULL.find(z=>ferIsAc(z)&&ferDepOf(z)===w.d):FULL.find(z=>ferIsAc(z)&&z.a===w.a);
+        if(!x||!y||x===y)return;
+        exchangeDeps(x,y)})
     }catch(err){console.error('rolling pairing:',err)}
   }
   try{const di=tDayIndex().idx;if(T_COMPUTED!==di)tailsCompute();opsDelays(di)}catch(err){console.error('Aircraft rotation / delays:',err);window.JN_TAIL_ERROR=String(err&&err.message||err)}
@@ -4381,7 +4449,7 @@ function pose(e,t){
   const f=(t-k.t[lo])/(k.t[hi]-k.t[lo]);
   return{x:k.x[lo]+(k.x[hi]-k.x[lo])*f,y:k.y[lo]+(k.y[hi]-k.y[lo])*f,h:k.h[lo]+(k.h[hi]-k.h[lo])*f,z:k.z[lo]+(k.z[hi]-k.z[lo])*f};
 }
-window.SIMCORE={routineSwapLog:()=>[...ROUTINE_LOG.values()],incidents:{list:incidentsList,level:()=>JN_OPS.level},ops:{inbound:opsInbound,knockOn:opsKnockOn,swapOptions:opsSwapOptions,aogOptions:opsAogOptions,weatherPreview:opsWeatherPreview},flightTails:id=>[...(FLIGHT_TAILS.get(id)||[])],RX0,RX1,bake,pose,get SCHEDULE_AUDIT(){return v79ScheduleAudit()},setRunwayMode,get runwayMode(){return runwayMode},get ENTS(){return ENTS},get overnightIntegrity(){return ENTS.filter(e=>e.pre).map(e=>({flight:e.id,stand:e.stand?.id||e.stand?.name,source:e.overnightIn?.id,onblock:e.overnightOnblock,appear:e.appear,push:e.pushT,missing:!!e.overnightMissing}))},get STAT(){return STAT},tailInfo,get FLEET(){return FLEET},tailHistory,get TOW(){return ENTS.filter(e=>e.tow&&e.tow.length)},MPP,KD,rdrIcon,rdrDim,flowAt,NX,NY,STANDS,INF,OUTF,RY,RX0,RX1,RWS:RWY};
+window.SIMCORE={swapPass,groundSwapLog:()=>GROUND_SWAP_LOG.slice(),routineSwapLog:()=>[...ROUTINE_LOG.values()],incidents:{list:incidentsList,level:()=>JN_OPS.level},ops:{inbound:opsInbound,knockOn:opsKnockOn,swapOptions:opsSwapOptions,aogOptions:opsAogOptions,weatherPreview:opsWeatherPreview},flightTails:id=>[...(FLIGHT_TAILS.get(id)||[])],RX0,RX1,bake,pose,get SCHEDULE_AUDIT(){return v79ScheduleAudit()},setRunwayMode,get runwayMode(){return runwayMode},get ENTS(){return ENTS},get overnightIntegrity(){return ENTS.filter(e=>e.pre).map(e=>({flight:e.id,stand:e.stand?.id||e.stand?.name,source:e.overnightIn?.id,onblock:e.overnightOnblock,appear:e.appear,push:e.pushT,missing:!!e.overnightMissing}))},get STAT(){return STAT},tailInfo,get FLEET(){return FLEET},tailHistory,get TOW(){return ENTS.filter(e=>e.tow&&e.tow.length)},MPP,KD,rdrIcon,rdrDim,flowAt,NX,NY,STANDS,INF,OUTF,RY,RX0,RX1,RWS:RWY};
 
 /* World view feed: every flight that may be airborne around the viewed day (yesterday, today, tomorrow), in absolute minutes (day index * 1440 + WIB minutes). */
 window.SIMCORE.worldLegs=function(){const day=FLEET?FLEET.day:v176Day,out=[];
@@ -5432,7 +5500,7 @@ function rebake(){
   setTimeout(()=>{
     try {
       for(const [e,o] of els){o.g.remove();if(o.tag)o.tag.remove()}els.clear();clearAir();setSel(null);
-      const S=C.bake(pct);AIRCORE.buildTracks();drawn='';if(mode==='air')drawProcs(true);
+      let S=C.bake(pct);if(C.swapPass&&C.swapPass()>0)S=C.bake(pct);AIRCORE.buildTracks();drawn='';if(mode==='air')drawProcs(true);
       const avg=a=>a.length?a.reduce((p,q)=>p+q,0)/a.length/60:0;
       $('stat').innerHTML=S.flights+' flights · airborne delay '+avg(S.arrDelay).toFixed(1)+' min · pushback hold '+avg(S.pushDelay).toFixed(1)+' min · runway queue '+avg(S.holdWait).toFixed(1)+' min'+(S.unassigned?' · '+S.unassigned+' unassigned':'');
       $('bk').style.display='none';
