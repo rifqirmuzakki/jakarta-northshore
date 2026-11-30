@@ -3941,6 +3941,15 @@ function incLates(d,f){
   for(let k=0;k<n;k++){const fl=el[Math.floor(incU(d,40,k)*el.length)],min=pick(W,incU(d,41,k)),cause=pick(CA,incU(d,42,k));
     out.push({id:'gen_'+d+'_late_'+k,v:1,scope:'ops',src:'gen',kind:'delay',date:incDs(d),flight:fl.id,minutes:min,cause,note:{technical:'Late departure from origin: technical',crew:'Crew arrived late',atc:'Air traffic flow restriction',weather:'Weather at the origin airport',strike:'Industrial action at the origin'}[cause],atMin:fl.t-120,at:incHm(fl.t-120)})}
   return out}
+/* ordinary lateness that the controller should also deal with: an inbound whose routine lateness will make the next departure more than 60 minutes late
+   (the same swap rules as for incidents then apply: another aircraft of the same type takes the departure when that saves time) */
+function incRoutine(d,P){
+  const out=[],dow=tDow(d);
+  P.units.forEach(u=>{if(u.t!=='r'||!flRuns(u.a,dow)||!flRuns(u.d,dow))return;
+    const rd=routineLate(u.a,d);if(rd<=0)return;
+    const dly=u.a.t+rd+opsTurn(u.a)-u.d.t;if(dly<=(u.a.c==='GA'?15:60))return;   /* Garuda: Jakarta is its hub, so it is watched more closely */
+    out.push({id:'gen_'+d+'_rt_'+u.a.id,v:1,scope:'ops',src:'gen',kind:'delay',date:incDs(d),flight:u.a.id,minutes:rd,cause:'other',routine:true,note:'Routine lateness: '+u.a.id+' +'+rd+' min, next departure '+u.d.id+' about '+Math.round(dly)+' min late',atMin:Math.max(0,u.a.t-90),at:incHm(Math.max(0,u.a.t-90)),late:Math.round(dly),next:u.d.id,minSave:u.a.c==='GA'?5:30})});
+  return out}
 function incDay(d,f){return [...incWeather(d,f),...incRunway(d,f),...incStrikes(d,f),...incAogs(d,f),...incLates(d,f)]}
 function incClock(){const t=dayNumOf(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()));
   const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),g=k=>+p.find(x=>x.type===k).value;return {today:t,nowMin:g('hour')*60+g('minute')}}
@@ -3972,9 +3981,33 @@ function ctlWindow(ev,P){
   const u1=P.unitByArr.get(ev.kind==='aog'?ev.arrival:ev.flight);
   if(!u1||u1.t!=='r')return 30;
   return Math.max(15,Math.min(60,u1.d.t-30-ev.atMin))}
-const INC_DL=new Map();
+const INC_DL=new Map(),ROUTINE_LOG=new Map();   /* every routine super-late rotation and what the controller did about it */
 const INC_DECMEMO=new Map();
+/* routine lateness: the aircraft flying the late inbound and another aircraft of the same type exchange their next departures when that cuts the combined lateness
+   (each aircraft's own lateness is counted, so a swap never hands the departure to an aircraft that is just as late) */
+function routineDecide(ev,P,used){
+  const d=dayNumOf(ev.date),dow=tDow(d),runs=f=>flRuns(f,dow);
+  const note=t=>({kind:'ack',note:'Controller: '+t});
+  const u1=P.unitByArr.get(ev.flight);
+  if(!u1||u1.t!=='r'||used.has(u1.i)||!runs(u1.a)||!runs(u1.d))return note('no tracked aircraft, the delay plays out');
+  const a1=u1.a,d1=u1.d,turn1=opsTurn(a1),rd1=routineLate(a1,d),L1=Math.max(0,a1.t+rd1+turn1-d1.t);
+  let best=null;
+  P.units.forEach(u2=>{
+    if(u2===u1||u2.t!=='r'||u2.fkey!==u1.fkey||used.has(u2.i)||!runs(u2.a)||!runs(u2.d))return;
+    const a2=u2.a,d2=u2.d;
+    if(d2.c!==a1.c||!v111SameType(d2,a1)||!v111SameType(d1,a2))return;
+    if(!(d1.t>a2.t+rollMinT(a2)-1)||!(d2.t>a1.t))return;
+    const tau=Math.min(1439,Math.max(a1.t,a2.t)+1);if(!(d1.t>tau&&d2.t>tau))return;
+    const rd2=routineLate(a2,d),L2=Math.max(0,a2.t+rd2+opsTurn(a2)-d2.t);
+    const M1=Math.max(0,a2.t+rd2+opsTurn(a2)-d1.t),M2=Math.max(0,a1.t+rd1+turn1-d2.t);
+    const benefit=(L1+L2)-(M1+M2);
+    if(benefit<(ev.minSave||30)||Math.max(M1,M2)>=Math.max(L1,L2))return;
+    if(!best||benefit>best.benefit||(benefit===best.benefit&&u2.i<best.u.i))best={u:u2,benefit,M1,M2,L1,L2}});
+  if(!best)return note('waiting, no aircraft available to swap');
+  used.add(u1.i);used.add(best.u.i);
+  return {kind:'swap',arrivals:[a1.id,best.u.a.id],note:'Controller: swapped the next departure with '+best.u.d.id+' ('+best.u.d.city+'); combined lateness '+Math.round(best.L1+best.L2)+' to '+Math.round(best.M1+best.M2)+' min'}}
 function ctlDecide(ev,P,used){
+  if(ev.routine)return routineDecide(ev,P,used);
   const d=dayNumOf(ev.date),dow=tDow(d),runs=f=>flRuns(f,dow);
   const note=t=>({kind:'ack',note:'Controller: '+t});
   if(ev.kind==='wimp'&&ev.dir==='out')return note('waiting for the weather to clear');
@@ -4008,10 +4041,11 @@ function incController(idx,f,clk){
   const out=[],first=Math.min(ROLL_EPOCH,idx-TAIL_WARM-ROLL_HIDDEN);
   for(let d=first;d<=idx;d++){
     const key=d+'|'+f+'|'+JN_OPS.controller;let L=INC_DECMEMO.get(key);
-    if(!L){L=[];const used=new Set(),evs=[...incAogs(d,f),...incLates(d,f)];
+    if(!L){L=[];const used=new Set(),evs=[...incAogs(d,f),...incLates(d,f),...incRoutine(d,P)];
       incWeather(d,f).concat(incStrikes(d,f)).forEach(w=>incWxImpacts(w,P).forEach(x=>evs.push(x)));
       evs.sort((x,y)=>(x.atMin-y.atMin)||(x.id<y.id?-1:1));
       evs.forEach(ev=>{const r=ctlDecide(ev,P,used),at=r.at!=null?r.at:ev.atMin+ctlWindow(ev,P);
+        if(ev.routine)ROUTINE_LOG.set(ev.id,{date:ev.date,flight:ev.flight,nextDeparture:ev.next,lateMin:ev.late,decision:r.kind,note:r.note,at:incHm(at)});
         L.push(Object.assign({id:'auto_'+ev.id,v:1,scope:'ops',src:'auto',by:'auto',date:ev.date,resolves:ev.id,atMin:at,at:incHm(at)},r,{at:incHm(at),atMin:at}))});
       INC_DECMEMO.set(key,L)}
     L.forEach(x=>{INC_DL.set(x.resolves,x.atMin);if(!dec.has(x.resolves)&&!veto.has(x.resolves)&&incKnown(x,clk))out.push(x)})}
@@ -4347,7 +4381,7 @@ function pose(e,t){
   const f=(t-k.t[lo])/(k.t[hi]-k.t[lo]);
   return{x:k.x[lo]+(k.x[hi]-k.x[lo])*f,y:k.y[lo]+(k.y[hi]-k.y[lo])*f,h:k.h[lo]+(k.h[hi]-k.h[lo])*f,z:k.z[lo]+(k.z[hi]-k.z[lo])*f};
 }
-window.SIMCORE={incidents:{list:incidentsList,level:()=>JN_OPS.level},ops:{inbound:opsInbound,knockOn:opsKnockOn,swapOptions:opsSwapOptions,aogOptions:opsAogOptions,weatherPreview:opsWeatherPreview},flightTails:id=>[...(FLIGHT_TAILS.get(id)||[])],RX0,RX1,bake,pose,get SCHEDULE_AUDIT(){return v79ScheduleAudit()},setRunwayMode,get runwayMode(){return runwayMode},get ENTS(){return ENTS},get overnightIntegrity(){return ENTS.filter(e=>e.pre).map(e=>({flight:e.id,stand:e.stand?.id||e.stand?.name,source:e.overnightIn?.id,onblock:e.overnightOnblock,appear:e.appear,push:e.pushT,missing:!!e.overnightMissing}))},get STAT(){return STAT},tailInfo,get FLEET(){return FLEET},tailHistory,get TOW(){return ENTS.filter(e=>e.tow&&e.tow.length)},MPP,KD,rdrIcon,rdrDim,flowAt,NX,NY,STANDS,INF,OUTF,RY,RX0,RX1,RWS:RWY};
+window.SIMCORE={routineSwapLog:()=>[...ROUTINE_LOG.values()],incidents:{list:incidentsList,level:()=>JN_OPS.level},ops:{inbound:opsInbound,knockOn:opsKnockOn,swapOptions:opsSwapOptions,aogOptions:opsAogOptions,weatherPreview:opsWeatherPreview},flightTails:id=>[...(FLIGHT_TAILS.get(id)||[])],RX0,RX1,bake,pose,get SCHEDULE_AUDIT(){return v79ScheduleAudit()},setRunwayMode,get runwayMode(){return runwayMode},get ENTS(){return ENTS},get overnightIntegrity(){return ENTS.filter(e=>e.pre).map(e=>({flight:e.id,stand:e.stand?.id||e.stand?.name,source:e.overnightIn?.id,onblock:e.overnightOnblock,appear:e.appear,push:e.pushT,missing:!!e.overnightMissing}))},get STAT(){return STAT},tailInfo,get FLEET(){return FLEET},tailHistory,get TOW(){return ENTS.filter(e=>e.tow&&e.tow.length)},MPP,KD,rdrIcon,rdrDim,flowAt,NX,NY,STANDS,INF,OUTF,RY,RX0,RX1,RWS:RWY};
 
 /* World view feed: every flight that may be airborne around the viewed day (yesterday, today, tomorrow), in absolute minutes (day index * 1440 + WIB minutes). */
 window.SIMCORE.worldLegs=function(){const day=FLEET?FLEET.day:v176Day,out=[];
