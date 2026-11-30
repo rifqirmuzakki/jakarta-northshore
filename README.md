@@ -476,3 +476,7 @@ Seven more Garuda turnarounds of 4 to 5 hours were shortened (from 30 November):
 ## Shorter narrow-body turnarounds at outstations (from 30 November)
 
 34 Garuda 737-800 returns that waited 2h30 to 5h20 in daytime at an outstation now leave 1h20 after landing (1h35 at Male, Xiamen and Da Nang). Each is a timetable amendment of the return flight's arrival time at Jakarta in `schedule-changes.js` (the return arrives earlier by the extra wait). Night stops are unchanged. After the change no daytime outstation wait over 2h30 remains and none is under 50 minutes.
+
+## Routine swaps and the swap log
+
+The ops controller also looks at ordinary lateness. When an inbound's routine lateness will make the next departure more than 60 minutes late, it applies the same swap rules as for incidents: another aircraft of the same type that has already arrived takes the departure when that saves at least 30 minutes. Every such case, swapped or not, is kept in a log: `SIMCORE.routineSwapLog()` returns date, flight, next departure, minutes late, decision (`swap` or `ack`) and the controller's note, and the decisions also appear in the Operations log. On normal days only about one rotation a day reaches the 60-minute threshold.
