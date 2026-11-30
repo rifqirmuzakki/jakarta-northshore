@@ -476,3 +476,7 @@ Seven more Garuda turnarounds of 4 to 5 hours were shortened (from 30 November):
 ## Shorter narrow-body turnarounds at outstations (from 30 November)
 
 34 Garuda 737-800 returns that waited 2h30 to 5h20 in daytime at an outstation now leave 1h20 after landing (1h35 at Male, Xiamen and Da Nang). Each is a timetable amendment of the return flight's arrival time at Jakarta in `schedule-changes.js` (the return arrives earlier by the extra wait). Night stops are unchanged. After the change no daytime outstation wait over 2h30 remains and none is under 50 minutes.
+
+## Stand conflicts
+
+Aircraft are planned onto stands from their planned times, but real pushbacks and overnight arrivals slip later, so two aircraft could end up parked on the same stand (a late departure still on the stand when the next aircraft arrived). Three changes cut the overlaps: a departing aircraft no longer appears on its stand before the previous aircraft has left; the stand plan for a turning aircraft keeps the stand 20 minutes longer; and an overnight arrival is only planned onto a stand that was free 45 minutes earlier. At the 22:21 moment in the report, overlapping pairs went from 62 to 19. More aircraft use remote stands (49 against 24). Test: `tools/tests/stand-conflicts.cjs`.

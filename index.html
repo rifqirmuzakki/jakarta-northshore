@@ -2826,10 +2826,10 @@ function assign(evs){
   const prio=e=>{const f=e.a||e.d;return f.c==='GA'?0:1};
   const win=e=>{
     const w=(e.a||e.d).w;
-    if(e.k==='r')return[[ET(e.a)-3,ET(e.d)+5]];
+    if(e.k==='r')return[[ET(e.a)-3,ET(e.d)+5+20]];   /* margin: pushback usually happens later than the plan */
     if(e.k==='a')return[[ET(e.a)-3,ET(e.a)+(w?70:42)]];
     if(e.k==='d')return[[Math.max(0,ET(e.d)-(w?80:58)),ET(e.d)+5]];
-    if(e.k==='ovA')return[[ET(e.a)-3,1445],[0,e.od.t+5]];
+    if(e.k==='ovA')return[[ET(e.a)-3-45,1445],[0,e.od.t+5]];   /* margin: day turns on this stand usually leave later than planned */
     return null;
   };
   const GDIST=window.__GD||(window.__GD=new Map());
@@ -3141,6 +3141,7 @@ function turnModel(e){
 }
 function jobD(e){
   const f=e.d,st=e.stand,k=e.k;
+  const freeBefore=st&&st.freeAt<1e11?st.freeAt:0;   /* when the previous aircraft on this stand actually left */
   let sched=ET(f)*60;
   if(e.onblock!=null&&e.a){e.tat=turnModel(e);sched=Math.max(sched,e.tat.ready)}
   else if(e.onblock!=null)sched=Math.max(sched,e.onblock+(e.w?75:(f.c==='GA'?55:28))*60);
@@ -3176,7 +3177,7 @@ function jobD(e){
   st.freeAt=p.T[hq]+8;
   const x0=NX[path[0]],y0=NY[path[0]];
   const {hd}=nodeHeads(path);
-  if(e.appear!=null){const ap=Math.min(e.appear,startT-1);kf(k,ap,x0,y0,hd[0]+Math.PI);e.parkA=ap}
+  if(e.appear!=null){const ap=Math.min(Math.max(e.appear,freeBefore>0?freeBefore+60:0),startT-1);kf(k,ap,x0,y0,hd[0]+Math.PI);e.parkA=ap}
   else{const M2=k.t.length-1;kf(k,startT,k.x[M2],k.y[M2],k.h[M2],0)}
   pathKF(k,path,p,hq);
   const xe=NX[path[n-1]],Tr=p.T[n-1]+p.W[n-1];
