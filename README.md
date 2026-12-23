@@ -489,7 +489,7 @@ The ops controller also looks at ordinary lateness. When an inbound's routine la
 
 A swap used to relabel aircraft but the ground simulation kept its original arrival-to-departure pairing, so a swapped departure still waited for the old aircraft. Three fixes: the ground pairing now follows swaps correctly even when several swaps touch the same flights; an aircraft parked at Jakarta for the night can trade with a late turn (the late aircraft takes its next morning departure); and after the ground simulation runs the controller makes a second pass on the lateness it actually produced (Garuda from 15 minutes late and a gain of 5 minutes, other airlines from 60 and 30), then the simulation runs again. The manual "Planned swap" screen also offers aircraft parked overnight. Every second-pass decision is in `SIMCORE.groundSwapLog()`. On 30 Nov, departures 60 minutes or more late fell from 357 to 133; on a normal day from 12 to 3. Test: `tools/tests/real-swaps.cjs`.
 
-## Citilink expansion (from 24 Dec 2026)
+## Citilink expansion (from 18 Dec 2026)
 
 Eighteen new daily Citilink round trips, all in `schedule-changes.js` (`chg_qg_exp_*`): domestic on the A320neo (Labuan Bajo x3, Banda Aceh x2, Palu, Ternate, Jayapura, Sorong, Timika), international on the A321neo (Taipei, Delhi, Shenzhen, Manila, Jeju) and the A330-900 (Nagoya, Osaka Kansai, Seoul Incheon). Return slots give a turnaround of 90 minutes (domestic), 100 (A321neo) and 110 (A330-900). Departure times were chosen to keep clear of the airport's busiest hours and to keep the small eastern airports in daylight on both arrival and departure.
 
