@@ -498,3 +498,5 @@ A second Citilink batch of ten A320neo round trips fills gaps in existing routes
 A third Citilink batch adds seven A321neo round trips from Terminal 3: Malé, Colombo, Shanghai Pudong, Chennai, Bengaluru, a second daily Manila flight and Beijing Daxing (QG 7376 to 7389). Turnarounds are 100 minutes. Times were chosen so inbound arrivals feed the outbound departures of other A321neo flights, which keeps the extra fleet need to about four aircraft.
 
 Citilink adds a second daily Perth flight with an A321neo (QG 7390/7391) and a daily Western Sydney (WSI, Nancy-Bird Walton) flight with an A330-900 (QG 7392/7393), both from 18 Dec 2026. Western Sydney is registered as a new airport (-33.88, 150.72, Australia/Sydney) and has no curfew in the timetable checks.
+
+Garuda adds a daily A330-900 flight to Western Sydney as GA 738/739 from 18 Dec 2026, leaving Jakarta at 14:00 and back at 06:00 the next morning, to use the airport's lack of a curfew.
