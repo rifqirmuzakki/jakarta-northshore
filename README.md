@@ -502,3 +502,5 @@ Citilink adds a second daily Perth flight with an A321neo (QG 7390/7391) and a d
 Garuda adds a daily A330-900 flight to Western Sydney as GA 738/739 from 18 Dec 2026, leaving Jakarta at 00:05 and back at 16:05 the same day (this time lets it use an aircraft already parked overnight at Jakarta).
 
 Citilink adds Chengdu (QG 7394/7395) and Hangzhou (QG 7396/7397) with A321neo from 18 Dec 2026, timed so the aircraft chain with other A321neo flights and the fleet grows by only one aircraft for the two routes.
+
+Citilink adds seven A320neo routes from 18 Dec 2026: Malang (QG 9130/9131), Banyuwangi (9132/9133), Samarinda (9134/9135), Kota Kinabalu (7398/7399), Darwin (7400/7401), Cebu (7402/7403) and Chiang Mai (7404/7405). Times were optimised for low Jakarta peak load, daytime operation at the small airports and aircraft chaining. This branch is stacked on the Chengdu and Hangzhou branch.
