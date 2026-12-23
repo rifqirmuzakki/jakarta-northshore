@@ -496,3 +496,5 @@ Eighteen new daily Citilink round trips, all in `schedule-changes.js` (`chg_qg_e
 A second Citilink batch of ten A320neo round trips fills gaps in existing routes and adds two new ones: Singapore, Kuala Lumpur (two), Makassar, Lombok, Banjarmasin, Padang and Medan (one each, in the biggest gaps in the day), and Macau and Xiamen (new). Turnarounds are 80 minutes (domestic), 90 (Singapore, Kuala Lumpur) and 100 (Macau, Xiamen).
 
 A third Citilink batch adds seven A321neo round trips from Terminal 3: Malé, Colombo, Shanghai Pudong, Chennai, Bengaluru, a second daily Manila flight and Beijing Daxing (QG 7376 to 7389). Turnarounds are 100 minutes. Times were chosen so inbound arrivals feed the outbound departures of other A321neo flights, which keeps the extra fleet need to about four aircraft.
+
+Citilink adds a second daily Perth flight with an A321neo (QG 7390/7391) and a daily Western Sydney (WSI, Nancy-Bird Walton) flight with an A330-900 (QG 7392/7393), both from 18 Dec 2026. Western Sydney is registered as a new airport (-33.88, 150.72, Australia/Sydney) and has no curfew in the timetable checks.
