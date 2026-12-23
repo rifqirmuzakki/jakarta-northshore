@@ -488,3 +488,7 @@ The ops controller also looks at ordinary lateness. When an inbound's routine la
 ## Swaps are real (ground pairing)
 
 A swap used to relabel aircraft but the ground simulation kept its original arrival-to-departure pairing, so a swapped departure still waited for the old aircraft. Three fixes: the ground pairing now follows swaps correctly even when several swaps touch the same flights; an aircraft parked at Jakarta for the night can trade with a late turn (the late aircraft takes its next morning departure); and after the ground simulation runs the controller makes a second pass on the lateness it actually produced (Garuda from 15 minutes late and a gain of 5 minutes, other airlines from 60 and 30), then the simulation runs again. The manual "Planned swap" screen also offers aircraft parked overnight. Every second-pass decision is in `SIMCORE.groundSwapLog()`. On 30 Nov, departures 60 minutes or more late fell from 357 to 133; on a normal day from 12 to 3. Test: `tools/tests/real-swaps.cjs`.
+
+## Tidy aircraft labels on the ground map
+
+Aircraft labels (logo and flight number) used to be drawn in one fixed place above each aircraft, so in a busy apron they piled on top of each other. Labels are now placed in priority order (the selected flight, then delayed aircraft, then moving aircraft, then parked ones). Each tries its usual place and then other places around the aircraft, keeps the place it had so it does not jump, and is hidden when no free place exists; zoom in to see the rest.

@@ -5064,7 +5064,7 @@ function clearAir(){for(const e of [...pool.keys()])dropAir(e);for(const [e,g] o
 
 /* ---------- ground render ---------- */
 function renderGround(){
-  const E=C.ENTS;let air=0,tax=0,park=0;const M=G.getScreenCTM();
+  const E=C.ENTS;let air=0,tax=0,park=0;const M=G.getScreenCTM();const tagC=[];
   for(let i=0;i<E.length;i++){
     const e=E[i];
     if(e.t0>T+90000||false){}
@@ -5099,12 +5099,30 @@ function renderGround(){
     if(wantTag){
       if(!o.tag)mkTag(o);
       const f=curFlight(e,T);if(o.tagFid!==f.id){o.tag.remove();o.tag=null;mkTag(o)}
-      const ts=1.45/(KD*M.a);
-      o.tag.setAttribute('transform','translate('+(cx+3*ts).toFixed(1)+' '+(cy-o.Lpx*0.5-7*ts).toFixed(1)+') scale('+ts.toFixed(3)+')');
-      o.tag.style.display='';
+      tagC.push({o,e,cx,cy,id:f.id});   /* placed below, once every label is known, so they do not overlap */
     }else if(o.tag)o.tag.style.display='none';
     if(mode==='gnd'){hits.push([e,cx*KD,cy*KD,Math.max(o.Lpx*KD*0.5,10)])}
     else if(!inAir){const W=A.gw(cx,cy);hits.push([e,5600+(W[0]-AC[0])*SW,3300+(W[1]-AC[1])*SW,Math.max(o.Lpx*MPP*SW*0.5,6)])}
+  }
+  /* label declutter: the selected flight first, then delayed and moving aircraft, then parked ones. Each label tries its usual place (above and to the right),
+     then other places around the aircraft, and is hidden when none is free. A label keeps the place it had so it does not jump about. */
+  if(tagC.length){
+    const ts=1.45/(KD*M.a),placed=[],pri=c=>c.e===sel?0:(c.o.hs==='late'?1:(c.o.hs?2:3));
+    tagC.sort((p,q)=>pri(p)-pri(q)||(p.id<q.id?-1:p.id>q.id?1:0));
+    for(const c of tagC){
+      const w=(10+c.id.replace(' ','').length*5.7)*ts,h=15*ts,r=c.o.Lpx*0.5,x=c.cx,y=c.cy,g=1.5*ts;
+      /* the tag origin is the logo centre: its box runs 7 units left of it and w to the right */
+      const cand=[[x+3*ts,y-r-7*ts],[x-3*ts-w+7*ts,y-r-7*ts],[x+3*ts,y+r+7*ts],[x-3*ts-w+7*ts,y+r+7*ts],[x+r+3*ts,y],[x-r-3*ts-w+7*ts,y],[x+3*ts,y-r-24*ts],[x+3*ts,y+r+24*ts]];
+      const order=cand.map((_,i)=>i);if(c.o._slot>0){order.splice(order.indexOf(c.o._slot),1);order.unshift(c.o._slot)}
+      let pick=-1;
+      for(const i of order){const bx=cand[i][0]-7*ts,by=cand[i][1]-h/2;
+        if(!placed.some(p=>bx<p[2]+g&&bx+w+g>p[0]&&by<p[3]+g&&by+h+g>p[1])){pick=i;placed.push([bx,by,bx+w,by+h]);break}}
+      if(pick<0&&c.e===sel){pick=0;placed.push([cand[0][0]-7*ts,cand[0][1]-h/2,cand[0][0]-7*ts+w,cand[0][1]+h/2])}
+      if(pick<0){c.o.tag.style.display='none';continue}
+      c.o._slot=pick;
+      c.o.tag.setAttribute('transform','translate('+cand[pick][0].toFixed(1)+' '+cand[pick][1].toFixed(1)+') scale('+ts.toFixed(3)+')');
+      c.o.tag.style.display='';
+    }
   }
   return[air,tax,park];
 }
