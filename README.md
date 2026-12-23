@@ -500,3 +500,5 @@ A third Citilink batch adds seven A321neo round trips from Terminal 3: Malé, Co
 Citilink adds a second daily Perth flight with an A321neo (QG 7390/7391) and a daily Western Sydney (WSI, Nancy-Bird Walton) flight with an A330-900 (QG 7392/7393), both from 18 Dec 2026. Western Sydney is registered as a new airport (-33.88, 150.72, Australia/Sydney) and has no curfew in the timetable checks.
 
 Garuda adds a daily A330-900 flight to Western Sydney as GA 738/739 from 18 Dec 2026, leaving Jakarta at 00:05 and back at 16:05 the same day (this time lets it use an aircraft already parked overnight at Jakarta).
+
+Citilink adds Chengdu (QG 7394/7395) and Hangzhou (QG 7396/7397) with A321neo from 18 Dec 2026, timed so the aircraft chain with other A321neo flights and the fleet grows by only one aircraft for the two routes.
