@@ -504,3 +504,5 @@ Garuda adds a daily A330-900 flight to Western Sydney as GA 738/739 from 18 Dec 
 Citilink adds Chengdu (QG 7394/7395) and Hangzhou (QG 7396/7397) with A321neo from 18 Dec 2026, timed so the aircraft chain with other A321neo flights and the fleet grows by only one aircraft for the two routes.
 
 Citilink adds seven A320neo routes from 18 Dec 2026: Malang (QG 9130/9131), Banyuwangi (9132/9133), Samarinda (9134/9135), Kota Kinabalu (7398/7399), Darwin (7400/7401), Cebu (7402/7403) and Chiang Mai (7404/7405). Times were optimised for low Jakarta peak load, daytime operation at the small airports and aircraft chaining. This branch is stacked on the Chengdu and Hangzhou branch.
+
+Daily flights added through the schedule file no longer carry an explicit "1234567" day string. A flight with a days value is treated by the tail planner as a weekly service that must be slotted into an idle gap of an existing aircraft, and when no gap exists it simply gets no aircraft (no registration, and the fleet plan does not grow). Daily flights now carry no days value, so the planner sizes the fleet for them.
